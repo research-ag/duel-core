@@ -79,7 +79,8 @@ export function useAuth(): Auth {
     if (!authClient || !isLoggedIn) return;
     const check = () => {
       if (authClient.isAuthenticated()) return;
-      void authClient.signOut().then(() => location.reload());
+      // reload even when signing out fails: the reloaded page starts signed out
+      void authClient.signOut().finally(() => location.reload());
     };
     const interval = setInterval(check, 60_000);
     document.addEventListener("visibilitychange", check);
