@@ -9,6 +9,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { AuthClient } from "@icp-sdk/auth/client";
 import type { Identity } from "@icp-sdk/core/agent";
+import {
+  type DelegationIdentity,
+  isDelegationValid,
+} from "@icp-sdk/core/identity";
 import type { Principal } from "@icp-sdk/core/principal";
 
 import { createActor } from "../api";
@@ -73,14 +77,18 @@ export function useAuth(): Auth {
     };
   }, []);
 
-  // With idleness off, nothing else notices the delegation running out in an
-  // open tab: sign out and reload once it has, like logout().
+  // With idleness off, nothing else notices this tab's login running out:
+  // check the delegation its actor holds (the client's storage is shared, so
+  // isAuthenticated() can reflect another tab's newer login), and reload once
+  // it has expired. Sign out only when no other tab has signed in since.
   useEffect(() => {
-    if (!authClient || !isLoggedIn) return;
+    if (!authClient || !identity || !("getDelegation" in identity)) return;
+    const chain = (identity as DelegationIdentity).getDelegation();
     const check = () => {
-      if (authClient.isAuthenticated()) return;
+      if (isDelegationValid(chain)) return;
+      if (authClient.isAuthenticated()) location.reload();
       // reload even when signing out fails: the reloaded page starts signed out
-      void authClient.signOut().finally(() => location.reload());
+      else void authClient.signOut().finally(() => location.reload());
     };
     const interval = setInterval(check, 60_000);
     document.addEventListener("visibilitychange", check);
@@ -88,7 +96,7 @@ export function useAuth(): Auth {
       clearInterval(interval);
       document.removeEventListener("visibilitychange", check);
     };
-  }, [authClient, isLoggedIn]);
+  }, [authClient, identity]);
 
   const login = useCallback(async () => {
     if (!authClient) return;
