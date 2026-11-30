@@ -19,6 +19,11 @@ import type { AggregatorActor } from "../types";
 // before it answers.
 const POPUP_FEATURES = "toolbar=0,location=0,menubar=0,width=500,height=700";
 
+// A login lasts 30 days (Internet Identity's maximum; the library's default
+// is 8 hours), and idleness never signs out: by default the client signs
+// out and reloads after 10 minutes without input.
+const SESSION_TTL_NS = 30n * 24n * 60n * 60n * 1_000_000_000n;
+
 export interface Auth {
   loading: boolean;
   isLoggedIn: boolean;
@@ -47,7 +52,10 @@ export function useAuth(): Auth {
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const client = new AuthClient({ windowOpenerFeatures: POPUP_FEATURES });
+      const client = new AuthClient({
+        windowOpenerFeatures: POPUP_FEATURES,
+        idleOptions: { disableIdle: true },
+      });
       if (cancelled) return;
       const loggedIn = client.isAuthenticated();
       const identity = loggedIn ? await client.getIdentity() : undefined;
@@ -69,7 +77,7 @@ export function useAuth(): Auth {
     if (!authClient) return;
     setLoginError(undefined);
     try {
-      await authClient.signIn();
+      await authClient.signIn({ maxTimeToLive: SESSION_TTL_NS });
     } catch (err) {
       setLoginError(err instanceof Error ? err.message : String(err));
       return;
