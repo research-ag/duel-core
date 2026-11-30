@@ -73,6 +73,22 @@ export function useAuth(): Auth {
     };
   }, []);
 
+  // With idleness off, nothing else notices the delegation running out in an
+  // open tab: sign out and reload once it has, like logout().
+  useEffect(() => {
+    if (!authClient || !isLoggedIn) return;
+    const check = () => {
+      if (authClient.isAuthenticated()) return;
+      void authClient.signOut().then(() => location.reload());
+    };
+    const interval = setInterval(check, 60_000);
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [authClient, isLoggedIn]);
+
   const login = useCallback(async () => {
     if (!authClient) return;
     setLoginError(undefined);
