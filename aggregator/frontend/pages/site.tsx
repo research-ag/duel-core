@@ -63,17 +63,27 @@ function ledeOf(l: Listing): string {
   );
 }
 
+/// None for a game URL that does not parse; a bot link replaces the URL's
+/// own fragment.
 function botLinks(l: Listing): { href: string; label: string }[] {
-  const url = gameUrl(l.game);
+  let url: URL;
+  try {
+    url = new URL(gameUrl(l.game));
+  } catch {
+    return [];
+  }
   const named = l.bots.length > 1;
   return l.bots
     .flatMap((b) =>
-      b.complexities.map((c) => ({
-        href: `${url}#new&b=${encodeURIComponent(`${b.principal}:${c}`)}`,
-        label:
-          `Play ${named ? b.name : "a bot"}` +
-          (c === DEFAULT_COMPLEXITY ? "" : `: ${c}`),
-      }))
+      b.complexities.map((c) => {
+        url.hash = `new&b=${encodeURIComponent(`${b.principal}:${c}`)}`;
+        return {
+          href: url.href,
+          label:
+            `Play ${named ? b.name : "a bot"}` +
+            (c === DEFAULT_COMPLEXITY ? "" : `: ${c}`),
+        };
+      })
     )
     .slice(0, MAX_BOT_LINKS);
 }

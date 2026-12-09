@@ -489,7 +489,9 @@ Any page can show the game in an iframe, a game portal's included:
   (a bot row's Share in the game's 🤖 or 🏆 overlay hands it out) opens
   a table against that bot, so a visitor plays at once instead of
   waiting for an opponent in the lobby.
-- The browser gives each site that embeds the game its own player,
-  apart from the one on the game's own address: a table opened in one
-  is not seen in the other. An invite link made inside the frame opens
-  the game's own address.
+- A browser that partitions storage by the top-level site, as current
+  Chrome, Edge, Firefox and Safari do, gives each site that embeds the
+  game its own player, apart from the one on the game's own address: a
+  table opened in one is not seen in the other. A browser that does
+  not shares one player between them. An invite link made inside the
+  frame opens the game's own address.

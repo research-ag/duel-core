@@ -307,9 +307,9 @@ listing gets its page with the frontend's next deploy.
   backend's `list_bots` names (the backend through `canisterHttp.ts`'s
   `readBackendOf`; outside a page `ic-env.ts`'s `deriveHost` answers
   `https://icp-api.io`). A backend without `list_bots` gives no bots;
-  any other failure warns. A listing's slug comes from its title: the
-  oldest listing of a title keeps it, the others add the start of their
-  frontend canister id.
+  any other failure warns. A listing's slug comes from its title, oldest
+  listing first: one already taken, or naming a file in `dist/`, adds
+  the start of the listing's frontend canister id, then a number.
 - `site.tsx` renders with `react-dom/server`, sharing
   `components/Footer.tsx`, `HeroText.tsx` and `Icons.tsx` with the app:
   - `/<slug>/index.html` and `banner.png` per listing: its own title,

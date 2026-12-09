@@ -87,25 +87,25 @@ function slugOf(title: string): string {
     .replace(/^-|-$/g, "");
 }
 
-/// Each listing's slug from its title. Of listings whose titles give the
-/// same slug, the oldest keeps it and the others add the start of their
-/// frontend canister id, as does one whose slug names a file in
-/// `reserved`.
+/// Each listing's slug from its title, oldest listing first. A slug
+/// already taken, or naming a file in `reserved`, adds the start of the
+/// listing's frontend canister id, then a number.
 function assignSlugs(games: GameView[], reserved: Set<string>): string[] {
-  const oldest = new Map<string, GameView>();
-  for (const g of games) {
-    const slug = slugOf(g.title);
-    const seen = oldest.get(slug);
-    if (!seen || g.createdAt < seen.createdAt) oldest.set(slug, g);
-  }
-  return games.map((g) => {
+  const taken = new Set(reserved);
+  const slugs = new Map<GameView, string>();
+  const byAge = [...games].sort((a, b) =>
+    a.createdAt === b.createdAt ? 0 : a.createdAt < b.createdAt ? -1 : 1
+  );
+  for (const g of byAge) {
     const id = g.frontendCanisterId.toText();
-    const slug = slugOf(g.title);
-    if (slug === "") return id;
-    return oldest.get(slug) === g && !reserved.has(slug)
-      ? slug
-      : `${slug}-${id.slice(0, 5)}`;
-  });
+    const base = slugOf(g.title) || id;
+    let slug = taken.has(base) ? `${base}-${id.slice(0, 5)}` : base;
+    for (let n = 2; taken.has(slug); n++)
+      slug = `${base}-${id.slice(0, 5)}-${n}`;
+    taken.add(slug);
+    slugs.set(g, slug);
+  }
+  return games.map((g) => slugs.get(g)!);
 }
 
 export async function readListings(
