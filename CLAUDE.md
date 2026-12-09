@@ -213,7 +213,9 @@ actor + `GamePlugin` frontend + deploy config, with its own `CLAUDE.md`:
   (`https://<frontend-id>.icp0.io/`, from
   `.icp/data/mappings/ic.ids.json`) in its canonical, Open Graph and
   JSON-LD tags, beside `og.jpg` (its dashboard banner), `robots.txt` and
-  `sitemap.xml`; a new frontend canister id updates all four.
+  `sitemap.xml`; a new frontend canister id updates all four, and the
+  key of the example's entry in `aggregator/frontend/pages/content.ts`
+  (its page on the dashboard), whose rules follow its `SEMANTICS`.
 - All ship a `bot/` canister player, serving promtracker's system
   metrics at `/metrics` as every bot does; `007` (`["Easy", "Medium"]`),
   `tic-tac-toe` (`["Easy", "Hard"]`) and `chopsticks`

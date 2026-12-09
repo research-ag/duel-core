@@ -2280,3 +2280,84 @@ input[type="range"] {
 .info-modal .modal-actions {
   flex-wrap: wrap;
 }
+
+/* ---------------------------------------------------- static pages (pages/) */
+
+.game-hero {
+  min-height: min(64vh, 600px);
+}
+
+.game-hero h1 {
+  font-size: clamp(2.8rem, 7vw, 5.6rem);
+  max-width: 16ch;
+}
+
+.rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+  display: grid;
+  gap: 1rem;
+  max-width: 72ch;
+}
+
+.rules li {
+  counter-increment: rule;
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  gap: 0.75rem;
+  color: var(--ink-2);
+  font-size: 1.02rem;
+}
+
+.rules li::before {
+  content: counter(rule);
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--gold-2);
+}
+
+.directory {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 1rem;
+}
+
+.directory a {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  transition: border-color 0.2s var(--ease);
+}
+
+.directory a:hover {
+  text-decoration: none;
+  border-color: var(--gold-line);
+}
+
+.directory b {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.directory span {
+  color: var(--muted);
+  font-size: 0.88rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

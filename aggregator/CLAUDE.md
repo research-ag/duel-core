@@ -292,11 +292,39 @@ gate).
 `build.js`, because `_headers`' CSP allows only same-origin fonts. The
 live site is the Duel Dashboard at https://games.ic0.info/
 (`.well-known/ic-domains`): `index.html` carries its canonical URL, Open
-Graph/Twitter tags, JSON-LD (the site plus the reference games' URLs)
-and a `<noscript>` list of those games for crawlers without JavaScript.
-`og.jpg` (1200×630, the reference games' banners behind the headline),
-`favicon.svg`, `apple-touch-icon.png`, `robots.txt` and `sitemap.xml`
-are copied by `build.js`.
+Graph/Twitter tags and JSON-LD (the site and its publisher). `og.jpg`
+(1200×630, the reference games' banners behind the headline),
+`favicon.svg`, `apple-touch-icon.png` and `robots.txt` are copied by
+`build.js`.
+
+**Static pages (`pages/`).** A full `npm run build` (not `watch`)
+bundles `pages/site.tsx` for Node and runs it against the live
+registry, the mainnet backend in `../.icp/data/mappings/ic.ids.json`;
+the build fails when the registry does not answer. A new or edited
+listing gets its page with the frontend's next deploy.
+
+- `listings.ts` reads every listing, its banner, and the bots its
+  backend's `list_bots` names (the backend through `canisterHttp.ts`'s
+  `readBackendOf`; outside a page `ic-env.ts`'s `deriveHost` answers
+  `https://icp-api.io`). A backend without `list_bots` gives no bots;
+  any other failure warns. A listing's slug comes from its title: the
+  oldest listing of a title keeps it, the others add the start of their
+  frontend canister id.
+- `site.tsx` renders with `react-dom/server`, sharing
+  `components/Footer.tsx`, `HeroText.tsx` and `Icons.tsx` with the app:
+  - `/<slug>/index.html` and `banner.png` per listing: its own title,
+    description, Open Graph tags and JSON-LD (`VideoGame`,
+    `BreadcrumbList`); the hero over its banner with Play now and a
+    `#new&b=<bot>:<complexity>` link per bot level (at most six); "How
+    to play"; every other listing.
+  - In `index.html`, at `<!-- pages:directory -->` inside `#root`, the
+    topbar, the headline and the list of games for crawlers without
+    JavaScript (React replaces it on load), and at
+    `<!-- pages:jsonld -->` an `ItemList` of the pages.
+  - `sitemap.xml`: the dashboard and every page.
+- `content.ts`: what a reference game's page says beyond its listing
+  (title, description, the rules from its `SEMANTICS`), keyed by its
+  frontend canister id.
 
 ## Toolchain
 
@@ -324,6 +352,8 @@ node check-setup-script.mjs   # SETUP_SCRIPT = cloud-session.md's script (CI)
 ```
 
 `icp deploy` runs `npm run build` itself; `npm install` stays manual.
+`npm run build` reads the mainnet registry (`pages/`), so it needs the
+network.
 
 ## Conventions
 

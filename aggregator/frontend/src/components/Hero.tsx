@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 import { useBanner } from "../hooks/useBanner";
 import type { AggregatorActor, GameView } from "../types";
+import { HeroText } from "./HeroText";
 import { ArrowDown, ArrowRight } from "./Icons";
 
 const SLIDE_MS = 6500;
@@ -59,15 +60,7 @@ export function Hero({
         </div>
       )}
       <div className="wrap">
-        <span className="eyebrow">Two players · one table · on-chain</span>
-        <h1>
-          Pick your <em>duel.</em>
-        </h1>
-        <p className="hero-lede">
-          Head-to-head games built on the Duel framework and running entirely on
-          the Internet Computer. Open a table, send the link, play — or build a
-          game of your own and list it here.
-        </p>
+        <HeroText />
         <div className="hero-row">
           <a className="btn primary" href="#games">
             Browse games <ArrowDown />
