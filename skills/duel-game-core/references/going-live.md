@@ -462,3 +462,34 @@ The dashboard lists mainnet canisters only. A page on hosty.live's
 cloud engine, or one whose cookie names a cloud engine backend, is
 refused with a message saying so: the game first moves to bought
 canisters (section 3, "Canisters").
+
+## 6. Embed it in another site
+
+Any page can show the game in an iframe, a game portal's included:
+
+```html
+<iframe
+  src="https://<frontend-id>.icp0.io/"
+  title="<game name>"
+  width="960"
+  height="720"
+  style="border: 0"
+  allow="clipboard-write; web-share"
+></iframe>
+```
+
+- The frontend's `_headers` allows it: its CSP's `frame-ancestors *`,
+  with no `X-Frame-Options` line. `frame-ancestors 'none'` refuses
+  every site, and `frame-ancestors https://<site>` admits only the
+  sites it names. A frontend without a `_headers` file can be embedded
+  anywhere.
+- `allow` lets the invite's share button copy or share the link.
+  Without it the link appears in the error banner, to copy by hand.
+- `src` takes a link's fragment. `#new&b=<principal>:<complexity>`
+  (a bot row's Share in the game's 🤖 or 🏆 overlay hands it out) opens
+  a table against that bot, so a visitor plays at once instead of
+  waiting for an opponent in the lobby.
+- The browser gives each site that embeds the game its own player,
+  apart from the one on the game's own address: a table opened in one
+  is not seen in the other. An invite link made inside the frame opens
+  the game's own address.

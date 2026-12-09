@@ -57,7 +57,8 @@ Read each one only when you get there:
 - `testing-deep-dive.md`: a game whose ending takes many rounds to
   reach in a test.
 - `going-live.md`: putting any of this online, through hosty.live or
-  with icp-cli.
+  with icp-cli, listing it on the Duel dashboard, embedding it in
+  another site.
 - `changing-a-live-game.md`: bot support, a leaderboard or any other
   change to a game already online.
 - `frontend-for-existing-game.md` and `bot-for-existing-game.md`: a new
@@ -514,7 +515,9 @@ of its own: for a CSP or `Cache-Control`, put a `_headers` file in
 `frontend/src/` and copy it into `dist/` from `build.js`
 (`examples/tic-tac-toe/frontend/src/_headers`). Its `Permissions-Policy`
 keeps `web-share=(self)` and `clipboard-write=(self)`: the invite's
-share button needs both.
+share button needs both. Its CSP's `frame-ancestors *`, with no
+`X-Frame-Options`, lets any site embed the game (`going-live.md`,
+section 6).
 
 Then look at the game the way a player does: both seats from two
 browsers, or a normal and a private window (a browser's tabs share one
