@@ -323,8 +323,9 @@ listing gets its page with the frontend's next deploy.
     topbar, the headline and the list of games for crawlers without
     JavaScript (React replaces it on load), at `<!-- pages:jsonld -->`
     an `ItemList` of the pages, and at `<!-- pages:slugs -->` each
-    listing's slug by frontend canister id (`#game-pages`), which
-    `src/gamePage.ts` reads for the info dialog.
+    listing's slug and `createdAt` by frontend canister id
+    (`#game-pages`), which `src/gamePage.ts` reads for the info dialog
+    (no link once the id is registered again).
   - `sitemap.xml`: the dashboard and every page.
 - `content.ts`: what a reference game's page says beyond its listing
   (title, description, the rules from its `SEMANTICS`), keyed by its

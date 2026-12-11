@@ -346,7 +346,12 @@ function fillIndex(html: string, listings: Listing[]): string {
     <>
       {jsonScript(
         "application/json",
-        Object.fromEntries(listings.map((l) => [idOf(l), l.slug])),
+        Object.fromEntries(
+          listings.map((l) => [
+            idOf(l),
+            { slug: l.slug, createdAt: String(l.game.createdAt) },
+          ])
+        ),
         "game-pages"
       )}
     </>
