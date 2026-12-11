@@ -8,9 +8,9 @@ import type { Page } from "./components/GameInfoModal";
 import { GameFormModal } from "./components/GameFormModal";
 import { GameGrid } from "./components/GameGrid";
 import { CyclesBadge } from "./components/CyclesBadge";
+import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { BrandMark } from "./components/Icons";
 import { Modal } from "./components/Modal";
 import { TopUp } from "./components/TopUp";
 import { TutorialWizard } from "./components/TutorialWizard";
@@ -95,49 +95,18 @@ export function App() {
         onInfo={(game) => setInfoFor({ game, page: "frontend" })}
         onTopUp={(game) => setInfoFor({ game, page: "topup" })}
       />
-      <footer className="footer">
-        <div className="wrap">
-          <span className="brand">
-            <BrandMark />
-            <span className="brand-word">
-              Duel<em>.</em>
-            </span>
-          </span>
-          <nav>
-            <a
-              href="https://github.com/research-ag/duel-core"
-              target="_blank"
-              rel="noreferrer"
-            >
-              research-ag/duel-core
-            </a>
-            <a
-              href="https://github.com/research-ag/duel-core/blob/main/skills/duel-game-core/SKILL.md"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Build a game
-            </a>
-            <a
-              href="https://internetcomputer.org"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Internet Computer
-            </a>
-            {self && selfReading != null && (
-              <button
-                type="button"
-                className="footer-cycles"
-                onClick={() => setSelfTopUp(true)}
-                title="This dashboard's own backend canister"
-              >
-                This dashboard <CyclesBadge reading={selfReading} />
-              </button>
-            )}
-          </nav>
-        </div>
-      </footer>
+      <Footer>
+        {self && selfReading != null && (
+          <button
+            type="button"
+            className="footer-cycles"
+            onClick={() => setSelfTopUp(true)}
+            title="This dashboard's own backend canister"
+          >
+            This dashboard <CyclesBadge reading={selfReading} />
+          </button>
+        )}
+      </Footer>
       {selfTopUp && self && (
         <Modal onClose={() => setSelfTopUp(false)} className="info-modal">
           <TopUp backend={self} reading={selfReading} isOwner={false} />

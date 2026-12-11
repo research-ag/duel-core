@@ -15,6 +15,7 @@ import {
   trackGame,
   useCycleStore,
 } from "../cycles";
+import { gamePageOf } from "../gamePage";
 import { grafanaUrlOf } from "../grafana";
 import { useSupport } from "../hooks/useSupport";
 import type { Purpose } from "../support";
@@ -123,6 +124,7 @@ function FrontendInfo({
   const frontendBlocker = support && blocker(support, "frontend");
   const botBlocker = support && blocker(support, "bot");
   const developerName = optToMaybe(game.developerDisplayName);
+  const gamePage = gamePageOf(game);
   return (
     <>
       <div className="modal-kicker">Frontend</div>
@@ -134,6 +136,14 @@ function FrontendInfo({
             {gameUrl(game)}
           </a>
         </dd>
+        {gamePage && (
+          <>
+            <dt>Game page</dt>
+            <dd>
+              <a href={gamePage}>{gamePage}</a>
+            </dd>
+          </>
+        )}
         <dt>Frontend canister</dt>
         <dd className="mono">{game.frontendCanisterId.toText()}</dd>
         <dt>Developer</dt>

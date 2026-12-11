@@ -9,10 +9,12 @@
 /// Derives the right `HttpAgent` host for the page's current location:
 /// localhost during local development, the parent domain on icp0.io /
 /// ic0.app, the page's own origin unchanged on icp.net, or the dedicated
-/// API gateway as a last resort. See `@research-ag/duel-game-core/ic-env.ts`'s own
+/// API gateway as a last resort, and outside a page (pages/ at build time).
+/// See `@research-ag/duel-game-core/ic-env.ts`'s own
 /// (much longer) doc comment for the full reasoning — identical logic,
 /// copied here rather than imported.
 export function deriveHost(): string {
+  if (typeof window === "undefined") return "https://icp-api.io";
   const { protocol, hostname, port } = window.location;
   if (hostname.endsWith("localhost")) {
     return `${protocol}//localhost${port ? ":" + port : ""}`;
