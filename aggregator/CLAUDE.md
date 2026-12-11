@@ -192,7 +192,9 @@ built on (`initialStep`, and `reachable` locking later steps).
   way's steps around it). Change each pair together.
 
 **A listing's backend.** `GameInfoModal.tsx` (the card's info button)
-shows a listing's details and, one click further, its backend:
+shows a listing's details (with its page on this dashboard, from
+`gamePage.ts`, once a full build has written one) and, one click
+further, its backend:
 `/metrics` and `/semantics` links, its Grafana dashboard, the semantics
 text, every listed frontend playing the same backend, and its cycle
 balance with a **Top up** page.
@@ -319,8 +321,10 @@ listing gets its page with the frontend's next deploy.
     to play"; every other listing.
   - In `index.html`, at `<!-- pages:directory -->` inside `#root`, the
     topbar, the headline and the list of games for crawlers without
-    JavaScript (React replaces it on load), and at
-    `<!-- pages:jsonld -->` an `ItemList` of the pages.
+    JavaScript (React replaces it on load), at `<!-- pages:jsonld -->`
+    an `ItemList` of the pages, and at `<!-- pages:slugs -->` each
+    listing's slug by frontend canister id (`#game-pages`), which
+    `src/gamePage.ts` reads for the info dialog.
   - `sitemap.xml`: the dashboard and every page.
 - `content.ts`: what a reference game's page says beyond its listing
   (title, description, the rules from its `SEMANTICS`), keyed by its

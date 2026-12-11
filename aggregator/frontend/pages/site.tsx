@@ -2,7 +2,8 @@
 // registry: a page per listing at /<slug>/ (its banner beside it), the
 // list of games inside index.html's #root for crawlers that run no
 // JavaScript (React replaces it on load), the listings' ItemList JSON-LD,
-// and sitemap.xml. A listing's page changes only with a new build.
+// each listing's slug for the app (src/gamePage.ts), and sitemap.xml. A
+// listing's page changes only with a new build.
 
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -88,15 +89,20 @@ function botLinks(l: Listing): { href: string; label: string }[] {
     .slice(0, MAX_BOT_LINKS);
 }
 
-function jsonLd(data: unknown): ReactNode {
+function jsonScript(type: string, data: unknown, id?: string): ReactNode {
   return (
     <script
-      type="application/ld+json"
+      id={id}
+      type={type}
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(data).replace(/</g, "\\u003c"),
       }}
     />
   );
+}
+
+function jsonLd(data: unknown): ReactNode {
+  return jsonScript("application/ld+json", data);
 }
 
 function Topbar() {
@@ -336,7 +342,18 @@ function fillIndex(html: string, listings: Listing[]): string {
       })}
     </>
   );
-  return replaceMarker(replaceMarker(html, "directory", list), "jsonld", ld);
+  const slugs = renderToStaticMarkup(
+    <>
+      {jsonScript(
+        "application/json",
+        Object.fromEntries(listings.map((l) => [idOf(l), l.slug])),
+        "game-pages"
+      )}
+    </>
+  );
+  let out = replaceMarker(html, "directory", list);
+  out = replaceMarker(out, "jsonld", ld);
+  return replaceMarker(out, "slugs", slugs);
 }
 
 function sitemap(listings: Listing[]): string {
