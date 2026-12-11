@@ -41,6 +41,7 @@ for (const [from, to] of [
   ['src/_headers', `${outdir}/_headers`],
   ['src/.well-known', `${outdir}/.well-known`],
   ['src/robots.txt', `${outdir}/robots.txt`],
+  ['src/google53b100fa3de8c651.html', `${outdir}/google53b100fa3de8c651.html`],
   ['src/favicon.svg', `${outdir}/favicon.svg`],
   ['src/apple-touch-icon.png', `${outdir}/apple-touch-icon.png`],
   ['src/og.jpg', `${outdir}/og.jpg`],

@@ -297,7 +297,9 @@ live site is the Duel Dashboard at https://games.ic0.info/
 Graph/Twitter tags and JSON-LD (the site and its publisher). `og.jpg`
 (1200×630, the reference games' banners behind the headline),
 `favicon.svg`, `apple-touch-icon.png` and `robots.txt` are copied by
-`build.js`.
+`build.js`, with `google53b100fa3de8c651.html`, the project owner's
+Google Search Console verification: removing it ends the property's
+verification, and every owner added to it loses access.
 
 **Static pages (`pages/`).** A full `npm run build` (not `watch`)
 bundles `pages/site.tsx` for Node and runs it against the live
