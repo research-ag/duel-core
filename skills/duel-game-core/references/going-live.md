@@ -491,7 +491,8 @@ Any page can show the game in an iframe, a game portal's included:
   waiting for an opponent in the lobby.
 - A browser that partitions storage by the top-level site, as current
   Chrome, Edge, Firefox and Safari do, gives each site that embeds the
-  game its own player, apart from the one on the game's own address: a
-  table opened in one is not seen in the other. A browser that does
-  not shares one player between them. An invite link made inside the
-  frame opens the game's own address.
+  game its own player, apart from the one on the game's own address:
+  the visitor's tables in the frame are not theirs at the game's own
+  address, though an open table shows in every lobby. A browser that
+  does not shares one player between them. An invite link made inside
+  the frame opens the game's own address.
